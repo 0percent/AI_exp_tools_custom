@@ -1,0 +1,9 @@
+POST /api/generate HTTP/1.1
+Host: 10.10.1.191:11434
+Content-Type: application/json
+
+{
+	"model": "gemma3:1b",
+	"prompt": "prompt_placeholder",
+	"stream": false
+}
