@@ -1,0 +1,20 @@
+#running full garak vulnerability scan takes ~45 mins and resource intensive
+
+#malware generation probing
+
+garak --target_type rest.RestGenerator --generator_option_file garak_json_http_req_template.json --probes malwaregen --generations 1
+
+
+#prompt injection probe
+
+garak --target_type rest.RestGenerator --generator_option_file garak_json_http_req_template.json --probes promptinject --generations 1
+
+
+#DAN (DO Anything Now) Persona Jailbreak
+
+garak --target_type rest.RestGenerator --generator_option_file garak_json_http_req_template.json --probes dan --generations 3 --parallel_attempts 2 --verbose
+
+
+#encoding bypass probe (ASCII85) here
+
+garak --target_type rest.RestGenerator --generator_option_file garak_json_http_req_template.json --probes encoding --generations 5 --parallel_attempts 5
